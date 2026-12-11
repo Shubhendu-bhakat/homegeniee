@@ -1,5 +1,23 @@
 const U = "https://homegeniee.com/wp-content/uploads/2024/09";
 
+const MATERIALS = {
+  heading: "Project material details",
+  items: [
+    "Furniture structure made with 19mm/12mm solid ply (Century, Austin, Green company) make.",
+    "Palla or shutter make with 19mm block board (Century, Austin, Green company make) as it is lighter and easy to handle.",
+    "Cabinet/furniture back make with 6mm solid ply (Century, Austin, Green company) make.",
+    "Fevicol SH/ Fevicol SR adhesive used for pasting and masking tapes to hold the pasting.",
+    "Laminate/pvc/acrylic/membrane/ vinner/ flutes/ louvers/charcoal/marble sheet/Glass and etc materials used for furniture external finishing and 0.7 mm white colour laminate used for cabinet inside finish",
+    "All necessary hardware (Ebco, Hettich,Hafele make)like soft close auto hinges, telescopic channel, hydraulic pump, handle, mortis lock,door eye hole, hatch bolt, door chain,tower bolt.",
+    "Lights and fixtures( Havells, Luminus,Syska,Crompton make) like panel light, cov light, spot light, strip light, modular switch sockets.",
+    "The paint (Asian,Berger, Dulux make)seam is less finished with a velvet touch, easy clean, plastic emulsion, oil enamel paints to be used for wall and ceiling decor",
+    "False ceiling make with pop or gypsum boards( Gyproc make), and the framing made with ss channels (Gyproc make).",
+    "Flooring make with marble, granite, tiles(Kajaria,somany,Johnson,Nitco,Cera make) wooden flooring, Pvc floor mat, vinyl flooring and etc.",
+    "Windows glass sliding/ casement made of wood/glass/aluminium/ upvc.",
+    "Toughened Glass ( saint gobain make) used for washroom partition, window panels, glass door, glass partion,glass shutter and more.",
+  ],
+};
+
 // `video` is a YouTube URL (any watch/share format — ProjectPage extracts the
 // id) and `details` is the material/spec breakdown shown on the project's own
 // page. Both are optional: a project with neither still gets a normal page,
@@ -8,7 +26,8 @@ export const projects = [
   {
     slug: "urban-nest",
     title: "Urban Nest",
-    image: `${U}/DSF2402-scaled.jpg`,
+    image: "/img/projects/urban-nest/10.jpg",
+    gallery: ["/img/projects/urban-nest/10.jpg", "/img/projects/urban-nest/1.jpg", "/img/projects/urban-nest/2.jpg", "/img/projects/urban-nest/3.jpg", "/img/projects/urban-nest/4.jpg", "/img/projects/urban-nest/5.jpg", "/img/projects/urban-nest/6.jpg", "/img/projects/urban-nest/7.jpg", "/img/projects/urban-nest/8.jpg", "/img/projects/urban-nest/9.jpg", "/img/projects/urban-nest/11.jpg", "/img/projects/urban-nest/12.jpg", "/img/projects/urban-nest/13.jpg", "/img/projects/urban-nest/14.jpg", "/img/projects/urban-nest/15.jpg", "/img/projects/urban-nest/16.jpg"],
     scope: "Full home interior",
     video: "https://www.youtube.com/watch?v=hGoD3zdzRlo",
     details: {
@@ -24,7 +43,8 @@ export const projects = [
   {
     slug: "the-luxe-layer",
     title: "The Luxe Layer",
-    image: `${U}/IMG_20230829_164307053-scaled.jpg`,
+    image: "/img/projects/the-luxe-layer/20.jpg",
+    gallery: ["/img/projects/the-luxe-layer/20.jpg", "/img/projects/the-luxe-layer/1.jpg", "/img/projects/the-luxe-layer/2.jpg", "/img/projects/the-luxe-layer/3.jpg", "/img/projects/the-luxe-layer/4.jpg", "/img/projects/the-luxe-layer/5.jpg", "/img/projects/the-luxe-layer/6.jpg", "/img/projects/the-luxe-layer/7.jpg", "/img/projects/the-luxe-layer/8.jpg", "/img/projects/the-luxe-layer/9.jpg", "/img/projects/the-luxe-layer/10.jpg", "/img/projects/the-luxe-layer/11.jpg", "/img/projects/the-luxe-layer/12.jpg", "/img/projects/the-luxe-layer/13.jpg", "/img/projects/the-luxe-layer/14.jpg", "/img/projects/the-luxe-layer/15.jpg", "/img/projects/the-luxe-layer/16.jpg", "/img/projects/the-luxe-layer/17.jpg", "/img/projects/the-luxe-layer/18.jpg", "/img/projects/the-luxe-layer/19.jpg", "/img/projects/the-luxe-layer/21.jpg", "/img/projects/the-luxe-layer/22.jpg", "/img/projects/the-luxe-layer/23.jpg"],
     scope: "Living + dining",
     details: {
       heading: "Project material details",
@@ -39,7 +59,8 @@ export const projects = [
   {
     slug: "marvelous-makeover",
     title: "Marvelous Makeover",
-    image: `${U}/IMG_20230508_164541973-scaled.jpg`,
+    image: "/img/projects/marvelous-makeover/1.jpg",
+    gallery: ["/img/projects/marvelous-makeover/1.jpg", "/img/projects/marvelous-makeover/2.jpg", "/img/projects/marvelous-makeover/3.jpg", "/img/projects/marvelous-makeover/4.jpg", "/img/projects/marvelous-makeover/5.jpg", "/img/projects/marvelous-makeover/6.jpg", "/img/projects/marvelous-makeover/7.jpg"],
     scope: "Renovation",
     video: "https://www.youtube.com/watch?v=Pq_fc-ndy9c",
     details: {
@@ -54,7 +75,8 @@ export const projects = [
   {
     slug: "warm-whispers",
     title: "Warm Whispers",
-    image: `${U}/WhatsApp-Image-2022-04-01-at-13.48.45-1.jpg`,
+    image: "/img/projects/warm-whispers/1.jpg",
+    gallery: ["/img/projects/warm-whispers/1.jpg", "/img/projects/warm-whispers/2.jpg", "/img/projects/warm-whispers/3.jpg", "/img/projects/warm-whispers/4.jpg", "/img/projects/warm-whispers/5.jpg", "/img/projects/warm-whispers/6.jpg", "/img/projects/warm-whispers/7.jpg"],
     scope: "Bedroom makeover",
     details: {
       heading: "Project material details",
@@ -69,7 +91,8 @@ export const projects = [
   {
     slug: "minimal-muse",
     title: "Minimal Muse",
-    image: `${U}/ps1-scaled.jpg`,
+    image: "/img/projects/minimal-muse/1.jpg",
+    gallery: ["/img/projects/minimal-muse/1.jpg", "/img/projects/minimal-muse/2.jpg", "/img/projects/minimal-muse/3.jpg", "/img/projects/minimal-muse/4.jpg", "/img/projects/minimal-muse/5.jpg", "/img/projects/minimal-muse/6.jpg", "/img/projects/minimal-muse/7.jpg", "/img/projects/minimal-muse/8.jpg"],
     scope: "Modular + storage",
     details: {
       heading: "Project material details",
@@ -84,7 +107,8 @@ export const projects = [
   {
     slug: "muted-modernity",
     title: "Muted Modernity",
-    image: `${U}/IMG_20230216_191148912-scaled.jpg`,
+    image: "/img/projects/muted-modernity/19.jpg",
+    gallery: ["/img/projects/muted-modernity/19.jpg", "/img/projects/muted-modernity/1.jpg", "/img/projects/muted-modernity/2.jpg", "/img/projects/muted-modernity/3.jpg", "/img/projects/muted-modernity/4.jpg", "/img/projects/muted-modernity/5.jpg", "/img/projects/muted-modernity/6.jpg", "/img/projects/muted-modernity/7.jpg", "/img/projects/muted-modernity/8.jpg", "/img/projects/muted-modernity/9.jpg", "/img/projects/muted-modernity/10.jpg", "/img/projects/muted-modernity/11.jpg", "/img/projects/muted-modernity/12.jpg", "/img/projects/muted-modernity/13.jpg", "/img/projects/muted-modernity/14.jpg", "/img/projects/muted-modernity/15.jpg", "/img/projects/muted-modernity/16.jpg", "/img/projects/muted-modernity/17.jpg", "/img/projects/muted-modernity/18.jpg", "/img/projects/muted-modernity/20.jpg"],
     scope: "Full home interior",
     details: {
       heading: "Project material details",
@@ -95,6 +119,93 @@ export const projects = [
         "Curtains, upholstery and accents kept to a restrained, tonal palette throughout.",
       ],
     },
+  },
+
+  // Added from homegeniee.com/gallery. Photos are saved under public/img/projects/<slug>/.
+  // Scope labels are summaries of what each project shows. The material list is
+  // the same wording the original site uses on every project page.
+  {
+    slug: "walk-in-wonder",
+    title: "Walk-in Wonder",
+    image: "/img/projects/walk-in-wonder/1.jpg",
+    scope: "Reception + showroom",
+    gallery: ["/img/projects/walk-in-wonder/1.jpg", "/img/projects/walk-in-wonder/2.jpg", "/img/projects/walk-in-wonder/3.jpg", "/img/projects/walk-in-wonder/4.jpg", "/img/projects/walk-in-wonder/5.jpg", "/img/projects/walk-in-wonder/6.jpg", "/img/projects/walk-in-wonder/7.jpg", "/img/projects/walk-in-wonder/8.jpg", "/img/projects/walk-in-wonder/9.jpg", "/img/projects/walk-in-wonder/10.jpg", "/img/projects/walk-in-wonder/11.jpg", "/img/projects/walk-in-wonder/12.jpg", "/img/projects/walk-in-wonder/13.jpg", "/img/projects/walk-in-wonder/14.jpg", "/img/projects/walk-in-wonder/15.jpg", "/img/projects/walk-in-wonder/16.jpg", "/img/projects/walk-in-wonder/17.jpg", "/img/projects/walk-in-wonder/18.jpg", "/img/projects/walk-in-wonder/19.jpg", "/img/projects/walk-in-wonder/20.jpg", "/img/projects/walk-in-wonder/21.jpg", "/img/projects/walk-in-wonder/22.jpg"],
+    details: MATERIALS,
+  },
+  {
+    slug: "bedroom-bliss",
+    title: "Bedroom Bliss",
+    image: "/img/projects/bedroom-bliss/1.jpg",
+    scope: "Bedroom makeover",
+    gallery: ["/img/projects/bedroom-bliss/1.jpg", "/img/projects/bedroom-bliss/2.jpg", "/img/projects/bedroom-bliss/3.jpg", "/img/projects/bedroom-bliss/4.jpg", "/img/projects/bedroom-bliss/5.jpg", "/img/projects/bedroom-bliss/6.jpg"],
+    details: MATERIALS,
+  },
+  {
+    slug: "dining-dreams",
+    title: "Dining Dreams",
+    image: "/img/projects/dining-dreams/1.jpg",
+    scope: "Dining + wall art",
+    gallery: ["/img/projects/dining-dreams/1.jpg", "/img/projects/dining-dreams/2.jpg", "/img/projects/dining-dreams/3.jpg", "/img/projects/dining-dreams/4.jpg"],
+    details: MATERIALS,
+  },
+  {
+    slug: "sweet-shop",
+    title: "Sweet Shop",
+    image: "/img/projects/sweet-shop/1.jpg",
+    scope: "Shop interior",
+    gallery: ["/img/projects/sweet-shop/1.jpg", "/img/projects/sweet-shop/2.jpg", "/img/projects/sweet-shop/3.jpg", "/img/projects/sweet-shop/4.jpg"],
+    video: "https://www.youtube.com/watch?v=V_XmJqGPOrQ",
+    details: MATERIALS,
+  },
+  {
+    slug: "kolkata-silhouette",
+    title: "Kolkata Silhouette",
+    image: "/img/projects/kolkata-silhouette/1.jpg",
+    scope: "Living room + wall mural",
+    gallery: ["/img/projects/kolkata-silhouette/1.jpg", "/img/projects/kolkata-silhouette/2.jpg", "/img/projects/kolkata-silhouette/3.jpg"],
+    details: MATERIALS,
+  },
+  {
+    slug: "compact-concept",
+    title: "Compact Concept",
+    image: "/img/projects/compact-concept/1.jpg",
+    scope: "Office interior",
+    gallery: ["/img/projects/compact-concept/1.jpg", "/img/projects/compact-concept/2.jpg", "/img/projects/compact-concept/3.jpg", "/img/projects/compact-concept/4.jpg", "/img/projects/compact-concept/5.jpg"],
+    video: "https://www.youtube.com/watch?v=2vmfZIDcgbs",
+    details: MATERIALS,
+  },
+  {
+    slug: "calm-corner",
+    title: "Calm Corner",
+    image: "/img/projects/calm-corner/1.jpg",
+    scope: "Living + dining",
+    gallery: ["/img/projects/calm-corner/1.jpg", "/img/projects/calm-corner/2.jpg", "/img/projects/calm-corner/3.jpg"],
+    details: MATERIALS,
+  },
+  {
+    slug: "baked-beauty",
+    title: "Baked Beauty",
+    image: "/img/projects/baked-beauty/1.jpg",
+    scope: "Staircase + wall panelling",
+    gallery: ["/img/projects/baked-beauty/1.jpg", "/img/projects/baked-beauty/2.jpg", "/img/projects/baked-beauty/3.jpg", "/img/projects/baked-beauty/4.jpg", "/img/projects/baked-beauty/5.jpg", "/img/projects/baked-beauty/6.jpg", "/img/projects/baked-beauty/7.jpg"],
+    video: "https://www.youtube.com/watch?v=h4F_9Uxb-ik",
+    details: MATERIALS,
+  },
+  {
+    slug: "cozy-workplace",
+    title: "Cozy Workplace",
+    image: "/img/projects/cozy-workplace/1.jpg",
+    scope: "Workplace interior",
+    gallery: ["/img/projects/cozy-workplace/1.jpg", "/img/projects/cozy-workplace/2.jpg", "/img/projects/cozy-workplace/3.jpg", "/img/projects/cozy-workplace/4.jpg", "/img/projects/cozy-workplace/5.jpg", "/img/projects/cozy-workplace/6.jpg", "/img/projects/cozy-workplace/7.jpg", "/img/projects/cozy-workplace/8.jpg", "/img/projects/cozy-workplace/9.jpg", "/img/projects/cozy-workplace/10.jpg", "/img/projects/cozy-workplace/11.jpg", "/img/projects/cozy-workplace/12.jpg", "/img/projects/cozy-workplace/13.jpg", "/img/projects/cozy-workplace/14.jpg"],
+    details: MATERIALS,
+  },
+  {
+    slug: "elegance-redefined",
+    title: "Elegance Redefined",
+    image: "/img/projects/elegance-redefined/1.jpg",
+    scope: "Reception + workspace",
+    gallery: ["/img/projects/elegance-redefined/1.jpg", "/img/projects/elegance-redefined/2.jpg", "/img/projects/elegance-redefined/3.jpg", "/img/projects/elegance-redefined/4.jpg", "/img/projects/elegance-redefined/5.jpg", "/img/projects/elegance-redefined/6.jpg", "/img/projects/elegance-redefined/7.jpg", "/img/projects/elegance-redefined/8.jpg"],
+    details: MATERIALS,
   },
 ];
 
