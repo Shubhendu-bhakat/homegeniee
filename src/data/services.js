@@ -76,9 +76,7 @@ export const services = [
     image: "/img/services/architectural-civil.jpg",
     video: "/videos/stock/25480.mp4",
     videoPoster: "/videos/stock/25480.jpg",
-    sections: [
-      { id: "fabricator", label: "HomeGeniee Fabricator", body: "Our in-house fabrication team turns a design into fitted carpentry and metalwork — one contractor, not three, for anything built to order.", image: "/img/services/architectural-civil.jpg"},
-    ],
+    sections: [],
   },
   {
     slug: "aluminium-upvc",

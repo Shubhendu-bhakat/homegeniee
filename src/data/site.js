@@ -27,9 +27,8 @@ export const site = {
 // Trimmed to the four verticals the client wants fronted, per their nav
 // diagram. Interior Design carries the sub-dropdown (wall decor, false
 // ceiling, furniture) — Furniture in turn is where the HomeGeniee Collection
-// now lives, not its own nav item. Architectural & Civil now points to the
-// single Fabricator anchor rather than the full drawing-office task list.
-// Green Scape is a plain link — no dropdown, by request.
+// now lives, not its own nav item. Architectural & Civil and Green Scape are
+// plain links, with no dropdown.
 export const mainNav = [
   {
     label: "Interior Design",
@@ -41,13 +40,7 @@ export const mainNav = [
     ],
   },
   { label: "Modular Kitchen", to: "/services/modular-kitchen" },
-  {
-    label: "Architectural and Civil",
-    to: "/services/architectural-civil",
-    children: [
-      { label: "HomeGeniee Fabricator", to: "/services/architectural-civil#fabricator" },
-    ],
-  },
+  { label: "Architectural and Civil", to: "/services/architectural-civil" },
   { label: "Green Scape", to: "/services/green-scape" },
 ];
 

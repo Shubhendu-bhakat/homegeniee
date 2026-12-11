@@ -16,13 +16,19 @@ function Stars({ rating }) {
   );
 }
 
+// "Priya Bose" -> "PB": first letters of the first and last words of the name.
+const initials = (name) => {
+  const w = name.trim().split(/\s+/);
+  return ((w[0]?.[0] ?? "") + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase();
+};
+
 function Card({ t, duplicate = false }) {
   return (
     <figure className="hg-quote" aria-hidden={duplicate || undefined}>
       <Stars rating={t.rating} />
       <blockquote className="hg-quote__text">“{t.quote}”</blockquote>
       <figcaption className="hg-quote__by">
-        <img className="hg-quote__avatar" src={t.avatar} alt="" width="48" height="48" loading="lazy" />
+        <span className="hg-quote__initials" aria-hidden="true">{initials(t.name)}</span>
         <div>
           <cite className="hg-quote__name">{t.name}</cite>
           <span className="hg-quote__role hg-mono">{t.location} · {t.service}</span>
