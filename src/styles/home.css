@@ -211,19 +211,32 @@
 
 /* ===== Services =========================================== */
 .hg-services { background: var(--canvas-2); }
-.hg-services__grid {
-  display: grid; gap: var(--s-3);
-  grid-template-columns: minmax(0, 1fr);
-  /* Rows only stretch children to match the tallest card in that same row —
-     with cards of uneven copy length, a card at the end of one row can sit
-     right beside a shorter card from the next row and read as mismatched.
-     grid-auto-rows: 1fr makes every row match the tallest card in the whole
-     grid instead, so the cards are actually uniform, not just row-uniform. */
-  grid-auto-rows: 1fr;
+/* Services carousel: the same looping row as the project cards; only the number
+   of cards in view differs (stacked on phones, then 2, 3 and finally all 5). */
+.hg-services__rank .hg-rank__track { padding: 10px 2px 16px; margin-inline: -2px; }
+.hg-services__rank .hg-rank__nav { top: 42%; }
+/* Wide screens: when all five cards fit at a comfortable width (about 230px each),
+   show all five in a plain row, with no arrows and none of the loop's spare copies.
+   Below that width the row is a carousel again (3 per view, then 2). */
+@media (min-width: 1340px) {
+  .hg-services__rank .hg-rank__track { --per: 5; overflow: visible; scroll-snap-type: none; padding-inline: 0; margin-inline: 0; }
+  .hg-services__rank .hg-rank__item { scroll-snap-align: none; }
+  .hg-services__rank .hg-rank__item[aria-hidden="true"] { display: none; }
+  .hg-services__rank .hg-rank__nav { display: none; }
 }
-@media (min-width: 560px)  { .hg-services__grid { gap: var(--s-4); } }
-@media (min-width: 751px)  { .hg-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .hg-services__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Phones: no carousel. The five cards stack, one per row at full width, and the
+   page itself scrolls through them. The loop's spare copies and the arrows are
+   hidden, so each service appears exactly once. */
+@media (max-width: 639px) {
+  .hg-services__rank .hg-rank__track {
+    flex-direction: column; gap: var(--s-4);
+    overflow: visible; scroll-snap-type: none;
+    padding: 0; margin-inline: 0;
+  }
+  .hg-services__rank .hg-rank__item { flex: none; width: 100%; scroll-snap-align: none; }
+  .hg-services__rank .hg-rank__item[aria-hidden="true"] { display: none; }
+  .hg-services__rank .hg-rank__nav { display: none; }
+}
 
 .hg-svc {
   height: 100%;
@@ -241,8 +254,8 @@
 /* Three colours cycle card to card so the grid reads as a palette, not a repeat.
    Each card sits inside its own Reveal wrapper, so the nth-child count has to
    run on the wrapper's position in the grid, not on .hg-svc itself. */
-.hg-services__grid > *:nth-child(3n+2) .hg-svc { border-top-color: var(--gold); }
-.hg-services__grid > *:nth-child(3n) .hg-svc { border-top-color: var(--navy); }
+.hg-services__rank .hg-rank__item[data-tone="1"] .hg-svc { border-top-color: var(--gold); }
+.hg-services__rank .hg-rank__item[data-tone="2"] .hg-svc { border-top-color: var(--navy); }
 .hg-svc__link { display: flex; flex-direction: column; flex: 1; }
 .hg-svc__media {
   aspect-ratio: 16 / 9; overflow: hidden; position: relative;
@@ -273,8 +286,8 @@
   font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.6;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.hg-services__grid > *:nth-child(3n+2) .hg-svc__eyebrow { background: var(--sand-300); color: var(--gold-deep); }
-.hg-services__grid > *:nth-child(3n) .hg-svc__eyebrow { background: #E4EEF9; color: var(--accent-strong); }
+.hg-services__rank .hg-rank__item[data-tone="1"] .hg-svc__eyebrow { background: var(--sand-300); color: var(--gold-deep); }
+.hg-services__rank .hg-rank__item[data-tone="2"] .hg-svc__eyebrow { background: #E4EEF9; color: var(--accent-strong); }
 .hg-svc__title { font-size: var(--fs-md); line-height: 1.25; margin-bottom: 6px; font-variation-settings: "opsz" 30; }
 .hg-svc__copy {
   font-size: var(--fs-sm); color: var(--fg-muted);

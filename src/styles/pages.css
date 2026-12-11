@@ -708,3 +708,12 @@
 .hg-calc__go:disabled { opacity: .5; cursor: not-allowed; }
 .hg-calc__basis { margin: 0 0 6px; font-size: var(--fs-xs); letter-spacing: .04em; color: #C8DAEC; }
 .hg-calc__fine { margin: 0; font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--fg-muted); text-align: left; }
+
+/* ===== Fabricator page: quote CTA ============ */
+.hg-fab__ctaWrap { background: var(--canvas); }
+/* The Fabricator closing write-up: centred text and one button. */
+.hg-fab__ctaWrap { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.hg-fab__writeup { max-width: 44rem; margin-inline: auto; text-align: center; }
+.hg-fab__writeup .hg-eyebrow { color: var(--accent); }
+.hg-fab__writeup .hg-h2 { color: var(--fg); margin: 6px 0 var(--s-3); }
+.hg-fab__writeup p { margin: 0 auto var(--s-5); max-width: 56ch; color: var(--fg-muted); line-height: 1.6; }

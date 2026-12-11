@@ -3,7 +3,8 @@ import { featuredServices } from "../data/services";
 import { site } from "../data/site";
 import SectionHeading from "../components/SectionHeading";
 import TiltCard from "../components/TiltCard";
-import { RevealGroup, RevealItem } from "../components/Reveal";
+import Reveal from "../components/Reveal";
+import LoopCarousel from "../components/LoopCarousel";
 import useIsDesktop from "../hooks/useIsDesktop";
 
 /**
@@ -25,16 +26,22 @@ export default function ServiceShowcase() {
         <SectionHeading
           eyebrow="What we build"
           title={<span id="hg-services-title">Multiple verticals, one point of contact</span>}
-          lede="Interior design, modular kitchens, civil work and greenscape. You brief one team and one team carries it through."
+          lede="Interior design, modular kitchens, civil work, fabrication and greenscape. You brief one team and one team carries it through."
         />
 
-        <RevealGroup className="hg-services__grid" stagger={0.06}>
-          {featuredServices.map((s) => (
-            <RevealItem key={s.slug}>
+        <Reveal>
+          <LoopCarousel
+            className="hg-services__rank"
+            items={featuredServices}
+            getKey={(s) => s.slug}
+            label="Our services"
+            noun="services"
+            renderItem={(s, { clone }) => (
               <TiltCard className="hg-svc" glare={false}>
-                <Link to={s.href ?? `/services/${s.slug}`} className="hg-svc__link">
+                <Link to={s.href ?? `/services/${s.slug}`} className="hg-svc__link" tabIndex={clone ? -1 : undefined} draggable="false">
                   <div className="hg-svc__media">
-                    {s.video ? (
+                    {/* Only the real card plays its clip; the loop's spare copies show the still. */}
+                    {s.video && !clone ? (
                       <video
                         src={s.video}
                         poster={s.videoPoster}
@@ -47,7 +54,7 @@ export default function ServiceShowcase() {
                         preload="auto"
                       />
                     ) : (
-                      <img src={s.image} alt="" loading="lazy" decoding="async" />
+                      <img src={clone && s.videoPoster ? s.videoPoster : s.image} alt="" loading="lazy" decoding="async" draggable="false" />
                     )}
                   </div>
                   <div className="hg-svc__body">
@@ -57,20 +64,21 @@ export default function ServiceShowcase() {
                   </div>
                 </Link>
                 <div className="hg-svc__actions">
-                  <Link to={s.href ?? `/services/${s.slug}`} className="hg-svc__more hg-mono">View more →</Link>
+                  <Link to={s.href ?? `/services/${s.slug}`} className="hg-svc__more hg-mono" tabIndex={clone ? -1 : undefined}>View more →</Link>
                   <a
                     href={callHref}
                     className="hg-svc__call hg-mono"
                     target={isDesktop ? "_blank" : undefined}
                     rel={isDesktop ? "noreferrer noopener" : undefined}
+                    tabIndex={clone ? -1 : undefined}
                   >
                     Call now
                   </a>
                 </div>
               </TiltCard>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+            )}
+          />
+        </Reveal>
       </div>
     </section>
   );
