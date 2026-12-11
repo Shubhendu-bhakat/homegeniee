@@ -131,6 +131,25 @@ export const services = [
     image: `${IMG}/2024/09/IMG_20230508_164541973-scaled.jpg`,
     sections: [],
   },
+  {
+    slug: "fabricator",
+    short: "Fabrication",
+    eyebrow: "Engineered for Strength. Designed for Function. Built to Last.",
+    title: "Fabrication & Structural Works",
+    body: "We provide customised fabrication solutions that combine structural strength, functional design and quality workmanship. From residential safety installations to commercial structural frameworks, our team delivers fabrication tailored to your space, requirements and architectural vision.",
+    image: "/img/services/fabricator/structural-steel.jpg",
+    // Landing-page card clip (light cut of the welding footage).
+    video: "/videos/services/fabricator.mp4",
+    videoPoster: "/videos/services/fabricator-poster.jpg",
+    sections: [
+      { id: "window-grills", label: "Window Grills & Safety Grills", body: "Custom-designed MS and stainless-steel window grills, safety grills and decorative metalwork for residential and commercial spaces.", image: "/img/services/fabricator/window-grills.jpg" },
+      { id: "security-gates", label: "Collapsible Gates & Security Gates", body: "Space-efficient collapsible gates, sliding gates, folding gates and customised security solutions.", image: "/img/services/fabricator/security-gates.jpg" },
+      { id: "structural-steel", label: "Structural Steel Framework", body: "Steel structures, support frameworks, mezzanine structures, platforms and customised structural fabrication as per approved engineering designs.", image: "/img/services/fabricator/structural-steel.jpg" },
+      { id: "shades-canopies", label: "Shades, Canopies & Roofing", body: "MS shade structures, terrace covers, parking sheds, polycarbonate roofing and customised outdoor shelter solutions.", image: "/img/services/fabricator/shades-canopies.jpg" },
+      { id: "railings-staircase", label: "Railings & Staircase Fabrication", body: "MS and stainless-steel railings, balcony railings, staircase handrails and customised metal designs.", image: "/img/services/fabricator/railings-staircase.jpg" },
+      { id: "custom-metal", label: "Custom Metal Fabrication", body: "Customised metal doors, partitions, frames, equipment supports, brackets and specialised fabrication works.", image: "/img/services/fabricator/custom-metal.jpg" },
+    ],
+  },
 ];
 
 export const getService = (slug) => services.find((s) => s.slug === slug);
@@ -138,4 +157,8 @@ export const getService = (slug) => services.find((s) => s.slug === slug);
 // The four verticals fronted on the homepage and in the nav — the rest of
 // the catalogue still lives at its own /services/:slug, just not headlined.
 export const FEATURED_SLUGS = ["interior-design", "modular-kitchen", "architectural-civil", "green-scape"];
-export const featuredServices = FEATURED_SLUGS.map(getService);
+// The landing page's "Multiple verticals" cards: the four headline verticals plus
+// Fabricator. Kept apart from FEATURED_SLUGS, which also decides which service
+// pages get the project carousel and cost calculator.
+export const LANDING_SLUGS = ["interior-design", "modular-kitchen", "architectural-civil", "fabricator", "green-scape"];
+export const featuredServices = LANDING_SLUGS.map(getService);

@@ -15,6 +15,7 @@ import KitchenLayouts from "../components/KitchenLayouts";
 import WallTreatments from "../components/WallTreatments";
 import TrustStrip from "../sections/TrustStrip";
 import ProductShop from "../sections/ProductShop";
+import FabricatorExtras from "../sections/FabricatorExtras";
 import useIsDesktop from "../hooks/useIsDesktop";
 import useHeroExit from "../hooks/useHeroExit";
 
@@ -139,6 +140,7 @@ export default function ServicePage() {
 
           <section className="hg-section hg-detail">
             <div className="hg-shell">
+              {slug === "fabricator" && <SectionHeading eyebrow="What we build" title="Our Fabrication Services" />}
               {service.sections.every((s) => s.image) ? (
                 // Every sub-module here is a real page of its own — the
                 // whole card is the link, same photo-card treatment as
@@ -202,6 +204,8 @@ export default function ServicePage() {
           </section>
         </>
       )}
+
+      {slug === "fabricator" && <FabricatorExtras />}
 
       <TrustStrip />
       </div>

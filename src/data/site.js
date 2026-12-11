@@ -28,7 +28,7 @@ export const site = {
 // diagram. Interior Design carries the sub-dropdown (wall decor, false
 // ceiling, furniture) — Furniture in turn is where the HomeGeniee Collection
 // now lives, not its own nav item. Architectural & Civil and Green Scape are
-// plain links, with no dropdown.
+// plain links, with no dropdown. Fabricator is its own vertical.
 export const mainNav = [
   {
     label: "Interior Design",
@@ -41,6 +41,7 @@ export const mainNav = [
   },
   { label: "Modular Kitchen", to: "/services/modular-kitchen" },
   { label: "Architectural and Civil", to: "/services/architectural-civil" },
+  { label: "Fabricator", to: "/services/fabricator" },
   { label: "Green Scape", to: "/services/green-scape" },
 ];
 
@@ -52,6 +53,7 @@ export const footerLinks = {
     { label: "False Ceiling", to: "/services/false-ceiling" },
     { label: "Furniture", to: "/services/furniture" },
     { label: "Architecture & Civil", to: "/services/architectural-civil" },
+    { label: "Fabricator", to: "/services/fabricator" },
     { label: "Green Scape", to: "/services/green-scape" },
   ],
   "Policy Links": [
@@ -62,6 +64,7 @@ export const footerLinks = {
     { label: "About Us", to: "/about" },
     { label: "Contact Us", to: "/contact" },
     { label: "Offer / Promotions", to: "/services/furniture" },
+    { label: "Gallery", to: "/gallery" },
   ],
 };
 
@@ -97,6 +100,7 @@ export const consultationInterests = [
   "False Ceiling",
   "Furniture",
   "Architectural and Civil",
+  "Fabrication & Structural Works",
   "Aluminium / uPVC",
   "Green Scape",
   "Shade Work",

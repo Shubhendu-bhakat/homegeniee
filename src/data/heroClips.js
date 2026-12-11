@@ -29,6 +29,7 @@ export const serviceClips = {
   "false-ceiling": [st(4046), st(26757), st(4196), st(3112), st(4198), st(4029)],
   furniture: [st(3090), st(3091), st(15853)],
   "wall-decor": [st(2296), st(21219), st(15847), st(3090)],
+  fabricator: [st(45349), st(46753), st(25480)],
   "architectural-civil": [st(4010), st(23511), st(1439), st(21230), st(25480), st(24049)],
   "aluminium-upvc": [st(49845), build[0], st(4010)],
   "green-scape": [st(47286), st(6773), st(4030), green[0]],
