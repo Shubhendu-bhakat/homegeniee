@@ -149,7 +149,7 @@ export default function WallTreatments() {
             <a
               href="#calculate-cost"
               className="hg-btn hg-klay__cta"
-              onClick={() => window.dispatchEvent(new CustomEvent("hg:calc-preset", { detail: { tier: catDef.calcTier } }))}
+              onClick={() => window.dispatchEvent(new CustomEvent("hg:calc-preset", { detail: { type: catDef.calcTier } }))}
             >
               Get estimate for this finish ↓
             </a>
