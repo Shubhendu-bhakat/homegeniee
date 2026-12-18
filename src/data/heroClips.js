@@ -12,9 +12,6 @@ const interior = [
   { src: `${V}/hero-1.mp4`, poster: `${V}/hero-1-poster.jpg` },
   { src: `${V}/hero-3.mp4`, poster: `${V}/hero-3-poster.jpg` },
 ];
-const build = [
-  { src: `${S}/facade-elevational.mp4`, poster: `${S}/facade-elevational-poster.jpg` },
-];
 const kitchen = [
   { src: `${S}/modular-kitchen-hero.mp4`, poster: `${S}/modular-kitchen-hero-poster.jpg` },
   { src: `${S}/modular-kitchen.mp4`, poster: `${S}/modular-kitchen-poster.jpg` },
@@ -31,11 +28,7 @@ export const serviceClips = {
   "wall-decor": [st(2296), st(21219), st(15847), st(3090)],
   fabricator: [st(45349), st(46753), st(25480)],
   "architectural-civil": [st(4010), st(23511), st(1439), st(21230), st(25480), st(24049)],
-  "aluminium-upvc": [st(49845), build[0], st(4010)],
   "green-scape": [st(47286), st(6773), st(4030), green[0]],
-  "shade-work": [st(25480), st(14729), st(49192)],
-  "home-makeover": [st(15853), st(15847), st(21219), interior[0]],
-  renovation: [st(25480), st(15853), st(14729), st(49192)],
 };
 
 export const pageClips = {

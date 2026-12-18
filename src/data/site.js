@@ -101,11 +101,7 @@ export const consultationInterests = [
   "Furniture",
   "Architectural and Civil",
   "Fabrication & Structural Works",
-  "Aluminium / uPVC",
   "Green Scape",
-  "Shade Work",
-  "Home Makeover",
-  "Renovation",
 ];
 
 // The Contact page's "Purpose" dropdown offers the same verticals as the consultation form.
