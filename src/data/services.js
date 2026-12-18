@@ -79,18 +79,6 @@ export const services = [
     sections: [],
   },
   {
-    slug: "aluminium-upvc",
-    eyebrow: "Seamless Design, Lasting Performance",
-    title: "uPVC and Aluminium Windows and Doors",
-    body: "Upgrade your space with high-performance uPVC and aluminium fittings—offering sleek aesthetics, superior insulation, and long-lasting durability for both modern and traditional homes.",
-    image: "/img/services/aluminium-upvc.jpg",
-    sections: [
-      { id: "sliding", label: "Sliding Window", body: "Space-saving sliding sashes for balconies and tight reveals.", image: "/img/services/aluminium-upvc.jpg"},
-      { id: "casement", label: "Casement Window", body: "Side-hung sashes that open fully for maximum ventilation.", image: "/img/services/aluminium-upvc.jpg"},
-      { id: "louvers", label: "Louvers Window", body: "Adjustable slats for airflow with privacy retained.", image: "/img/services/aluminium-upvc.jpg"},
-    ],
-  },
-  {
     slug: "green-scape",
     short: "Green scape",
     eyebrow: "Stylish Outdoor Spaces, Relaxed Living",
@@ -100,35 +88,6 @@ export const services = [
     video: "/videos/stock/47286.mp4",
     videoPoster: "/videos/stock/47286.jpg",
     // No sub-modules, by request — the page runs the shared featured layout only.
-    sections: [],
-  },
-  {
-    slug: "shade-work",
-    eyebrow: "Style Meets Shade, Comfort Meets Craft",
-    title: "Premium Shade Work Solutions",
-    body: "Create cool, comfortable spaces with stylish shade structures—perfect for terraces, balconies, gardens, or commercial areas. Designed to elevate aesthetics while offering protection from heat, rain, and glare.",
-    image: "/img/services/shade-work.jpg",
-    sections: [
-      { id: "shade", label: "Shade Work", body: "Fixed and retractable shade structures sized to the sun path on your site.", image: "/img/services/shade-work.jpg"},
-      { id: "grill", label: "MS Grill for Window / Balcony / Terrace", body: "Fabricated steel grills that secure an opening without closing off the view.", image: "/img/services/shade-work.jpg"},
-      { id: "collapsible", label: "Collapsible Gate", body: "Folding gates for entrances that need to open wide and lock tight.", image: "/img/services/shade-work.jpg"},
-      { id: "shutter", label: "Shutter Gate", body: "Rolling shutters for garages, shopfronts and service entries.", image: "/img/services/shade-work.jpg"},
-    ],
-  },
-  {
-    slug: "home-makeover",
-    eyebrow: "Personalized Interiors, Inspired Living",
-    title: "Room Makeover",
-    body: "Give your room a fresh new look with stylish designs tailored to your taste. From smart storage solutions to vibrant color themes, we transform your space into a cozy, functional, and stunning haven.",
-    image: `${IMG}/2024/09/ps1-scaled.jpg`,
-    sections: [],
-  },
-  {
-    slug: "renovation",
-    eyebrow: "Transform Your Space With Expert Renovation Services",
-    title: "Renovation",
-    body: "Give your old room a fresh, modern look with our professional renovation solutions. From flooring upgrades to wall treatments, lighting enhancements, and complete interior redesigns, we ensure your space is functional, stylish, and perfectly aligned with your lifestyle.",
-    image: `${IMG}/2024/09/IMG_20230508_164541973-scaled.jpg`,
     sections: [],
   },
   {

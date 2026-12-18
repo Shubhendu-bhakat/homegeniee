@@ -20,7 +20,7 @@ const sections = [
     body: (
       <p>
         We provide interior design, modular kitchens, wall decor, false ceilings, furniture, architecture and civil
-        work, aluminium and uPVC windows, green scape, shade work, home makeover and renovation services. The
+        work, fabrication and structural works, and green scape services. The
         website describes these services for information. Descriptions, images, videos and 3D models are illustrative:
         the finished work depends on your site, the materials you choose and what we agree in writing.
       </p>
