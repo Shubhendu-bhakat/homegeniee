@@ -33,6 +33,21 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
     v.play().catch(() => {});
   }, [clip.src, reduce]);
 
+  // The hero stays pinned under the content that slides over it, so the
+  // browser still counts it as visible. Pause it by scroll position instead,
+  // or it keeps decoding behind the page.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || reduce) return;
+    const onScroll = () => {
+      const covered = window.scrollY > window.innerHeight;
+      if (covered && !v.paused) v.pause();
+      else if (!covered && v.paused && !v.ended) v.play().catch(() => {});
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [reduce]);
+
   return (
     <div className="hg-hero__slider">
       <video

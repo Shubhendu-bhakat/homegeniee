@@ -4,6 +4,7 @@ import { site } from "../data/site";
 import SectionHeading from "../components/SectionHeading";
 import TiltCard from "../components/TiltCard";
 import Reveal from "../components/Reveal";
+import LazyVideo from "../components/LazyVideo";
 import LoopCarousel from "../components/LoopCarousel";
 import useIsDesktop from "../hooks/useIsDesktop";
 
@@ -42,17 +43,7 @@ export default function ServiceShowcase() {
                   <div className="hg-svc__media">
                     {/* Only the real card plays its clip; the loop's spare copies show the still. */}
                     {s.video && !clone ? (
-                      <video
-                        src={s.video}
-                        poster={s.videoPoster}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        disablePictureInPicture
-                        disableRemotePlayback
-                        preload="auto"
-                      />
+                      <LazyVideo src={s.video} poster={s.videoPoster} />
                     ) : (
                       <img src={clone && s.videoPoster ? s.videoPoster : s.image} alt="" loading="lazy" decoding="async" draggable="false" />
                     )}
