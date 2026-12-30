@@ -20,7 +20,7 @@ const st = (id) => ({ src: `${V}/stock/${id}.mp4`, poster: `${V}/stock/${id}.jpg
 const green = [{ src: `${S}/green-scape.mp4`, poster: `${S}/green-scape-poster.jpg` }];
 
 export const serviceClips = {
-  // Own footage only: the home page already plays hero-1 and hero-3.
+  // Own footage only.
   "interior-design": [interior[0]],
   "modular-kitchen": [kitchen[0], st(43033), kitchen[1]],
   "false-ceiling": [st(4046), st(26757), st(4196), st(3112), st(4198), st(4029)],

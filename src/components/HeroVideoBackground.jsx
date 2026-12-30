@@ -12,8 +12,7 @@ import { useReducedMotion } from "motion/react";
  * React state at all.
  */
 const defaultClips = [
-  { src: "/videos/hero-3.mp4", poster: "/videos/hero-3-poster.jpg" },
-  { src: "/videos/hero-1.mp4", poster: "/videos/hero-1-poster.jpg" },
+  { src: "/videos/home-hero.mp4", poster: "/videos/home-hero-poster.jpg" },
 ];
 
 export default function HeroVideoBackground({ clips = defaultClips }) {
