@@ -21,7 +21,7 @@ const green = [{ src: `${S}/green-scape.mp4`, poster: `${S}/green-scape-poster.j
 
 export const serviceClips = {
   // Own footage only.
-  "interior-design": [interior[0]],
+  "interior-design": [{ src: `${V}/interior-design-hero.mp4`, poster: `${V}/interior-design-hero-poster.jpg` }],
   "modular-kitchen": [kitchen[0], st(43033), kitchen[1]],
   "false-ceiling": [st(4046), st(26757), st(4196), st(3112), st(4198), st(4029)],
   furniture: [st(3090), st(3091), st(15853)],

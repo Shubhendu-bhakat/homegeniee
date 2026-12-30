@@ -8,8 +8,7 @@ import { useReducedMotion } from "motion/react";
  * `key`/remounting between clips left a gap where nothing was buffered yet,
  * which read as the hero going blank; now we just re-point the same element
  * and explicitly load()+play() the next clip. A single-clip page (e.g. the
- * Interior Design header) loops natively instead of round-tripping through
- * React state at all.
+ * Home hero) restarts itself without round-tripping through React state.
  */
 const defaultClips = [
   { src: "/videos/home-hero.mp4", poster: "/videos/home-hero-poster.jpg" },
@@ -40,14 +39,20 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
         ref={videoRef}
         className="hg-hero__slide hg-hero__video"
         autoPlay={!reduce}
-        loop={single}
         muted
         playsInline
         disablePictureInPicture
         disableRemotePlayback
         preload="auto"
         poster={clip.poster}
-        onEnded={single ? undefined : () => setI((n) => (n + 1) % clips.length)}
+        // No native `loop`: it seeks back to the start, and on the deployed
+        // site (Brave) that left the video frozen on its last frame. A single
+        // clip is restarted with load(), which needs no seek.
+        onEnded={(e) => {
+          if (!single) return setI((n) => (n + 1) % clips.length);
+          e.target.load();
+          e.target.play().catch(() => {});
+        }}
       >
         <source src={clip.src} type="video/mp4" />
       </video>
