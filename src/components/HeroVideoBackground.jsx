@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { posterPreviews } from "../data/posterPreviews";
 
 /**
  * Real footage now, not photos — interior walkthroughs, compressed from the
@@ -19,18 +20,31 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
   const [i, setI] = useState(0);
   const videoRef = useRef(null);
   const loadedSrc = useRef(null);
+  const canStart = useRef(false);
   const clip = clips[i % clips.length];
   const single = clips.length <= 1;
+
+  // No `autoPlay`: on a slow connection it starts after a moment of video and
+  // then stutters. The still stays up until the browser says it can play the
+  // clip through. Also not while the hero is covered by the page.
+  const start = () => {
+    const v = videoRef.current;
+    if (!v || reduce || !v.paused || window.scrollY > window.innerHeight) return;
+    canStart.current = true;
+    v.play().catch(() => {});
+  };
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v || reduce) return;
-    // Only reload when actually switching clips — the browser's own
-    // `autoplay` already loads and plays the first one, and calling
-    // load() again right on mount interrupts that and leaves it paused.
-    if (loadedSrc.current !== null && loadedSrc.current !== clip.src) v.load();
+    // Only reload when actually switching clips; load() on mount would
+    // restart a download that is already running.
+    if (loadedSrc.current !== null && loadedSrc.current !== clip.src) {
+      canStart.current = false;
+      v.load();
+    }
     loadedSrc.current = clip.src;
-    v.play().catch(() => {});
+    if (v.readyState === 4) start();
   }, [clip.src, reduce]);
 
   // The hero stays pinned under the content that slides over it, so the
@@ -42,7 +56,7 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
     const onScroll = () => {
       const covered = window.scrollY > window.innerHeight;
       if (covered && !v.paused) v.pause();
-      else if (!covered && v.paused && !v.ended) v.play().catch(() => {});
+      else if (!covered && v.paused && !v.ended && canStart.current) v.play().catch(() => {});
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -53,20 +67,25 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
       <video
         ref={videoRef}
         className="hg-hero__slide hg-hero__video"
-        autoPlay={!reduce}
+        onCanPlayThrough={start}
+        // iOS Safari will not buffer ahead of play(), so it never reports
+        // the above; it suspends instead, and then we just start.
+        onSuspend={start}
         muted
         playsInline
         disablePictureInPicture
         disableRemotePlayback
         preload="auto"
         poster={clip.poster}
+        // Blurry stand-in until the real poster has downloaded.
+        style={{ background: `url("${posterPreviews[clip.poster]}") center / cover` }}
         // No native `loop`: it seeks back to the start, and on the deployed
         // site (Brave) that left the video frozen on its last frame. A single
         // clip is restarted with load(), which needs no seek.
         onEnded={(e) => {
           if (!single) return setI((n) => (n + 1) % clips.length);
+          canStart.current = false;
           e.target.load();
-          e.target.play().catch(() => {});
         }}
       >
         <source src={clip.src} type="video/mp4" />
