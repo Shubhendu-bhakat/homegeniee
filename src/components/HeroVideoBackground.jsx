@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { posterPreviews } from "../data/posterPreviews";
 
 /**
  * Real footage now, not photos — interior walkthroughs, compressed from the
@@ -19,7 +18,7 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const videoRef = useRef(null);
-  const loadedSrc = useRef(null);
+  const posterReady = useRef(false);
   const canStart = useRef(false);
   const clip = clips[i % clips.length];
   const single = clips.length <= 1;
@@ -29,23 +28,30 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
   // clip through. Also not while the hero is covered by the page.
   const start = () => {
     const v = videoRef.current;
-    if (!v || reduce || !v.paused || window.scrollY > window.innerHeight) return;
+    if (!v || reduce || !posterReady.current || !v.paused || window.scrollY > window.innerHeight) return;
     canStart.current = true;
     v.play().catch(() => {});
   };
 
+  // The still downloads first, on its own, and only then the video, so on a
+  // slow connection the two never compete and there is a sharp picture early.
   useEffect(() => {
     const v = videoRef.current;
     if (!v || reduce) return;
-    // Only reload when actually switching clips; load() on mount would
-    // restart a download that is already running.
-    if (loadedSrc.current !== null && loadedSrc.current !== clip.src) {
-      canStart.current = false;
+    posterReady.current = false;
+    canStart.current = false;
+    v.preload = "none";
+    const still = new Image();
+    still.onload = still.onerror = () => {
+      posterReady.current = true;
+      v.preload = "auto";
       v.load();
-    }
-    loadedSrc.current = clip.src;
-    if (v.readyState === 4) start();
-  }, [clip.src, reduce]);
+    };
+    still.src = clip.poster;
+    return () => {
+      still.onload = still.onerror = null;
+    };
+  }, [clip.src, clip.poster, reduce]);
 
   // The hero stays pinned under the content that slides over it, so the
   // browser still counts it as visible. Pause it by scroll position instead,
@@ -75,10 +81,8 @@ export default function HeroVideoBackground({ clips = defaultClips }) {
         playsInline
         disablePictureInPicture
         disableRemotePlayback
-        preload="auto"
+        preload="none"
         poster={clip.poster}
-        // Blurry stand-in until the real poster has downloaded.
-        style={{ background: `url("${posterPreviews[clip.poster]}") center / cover` }}
         // No native `loop`: it seeks back to the start, and on the deployed
         // site (Brave) that left the video frozen on its last frame. A single
         // clip is restarted with load(), which needs no seek.
